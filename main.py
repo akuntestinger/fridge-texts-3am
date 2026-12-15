@@ -17,6 +17,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-160 characters, one line.
+    assert 1 <= len(ENTRY) <= 160 and "\n" not in ENTRY
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
